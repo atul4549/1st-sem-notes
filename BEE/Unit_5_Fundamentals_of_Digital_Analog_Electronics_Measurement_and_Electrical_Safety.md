@@ -10,17 +10,17 @@ Below is a clean rebuild of your fifth file. I found **several errors** — most
 
 | System | Base | Digits | Positional weights |
 |---|---|---|---|
-| Decimal | 10 | 0–9 | \(10^n\) |
-| Binary | 2 | 0,1 | \(2^n\) (8,4,2,1) |
-| Octal | 8 | 0–7 | \(8^n\) (64,8,1) |
-| Hex | 16 | 0–9, A–F | \(16^n\) (256,16,1) |
+| Decimal | 10 | 0–9 | $10^n$ |
+| Binary | 2 | 0,1 | $2^n$ (8,4,2,1) |
+| Octal | 8 | 0–7 | $8^n$ (64,8,1) |
+| Hex | 16 | 0–9, A–F | $16^n$ (256,16,1) |
 
 **✅ Check:** All correct.
 
 ### Any Base → Decimal
-- \((1011)_2 = 8+0+2+1 = 11_{10}\) ✓
-- \((25)_8 = 16+5 = 21_{10}\) ✓
-- \((1A)_{16} = 16+10 = 26_{10}\) ✓
+- $(1011)_2 = 8+0+2+1 = 11_{10}$ ✓
+- $(25)_8 = 16+5 = 21_{10}$ ✓
+- $(1A)_{16} = 16+10 = 26_{10}$ ✓
 
 **✅ Check:** All three conversions correct.
 
@@ -29,8 +29,8 @@ Below is a clean rebuild of your fifth file. I found **several errors** — most
 - Fraction: repeated multiplication, read integer carries top-down. ✓
 
 ### Direct Grouping
-- Binary ↔ Octal: group 3 bits. \((110101)_2 \to 110|101 = 6|5 = (65)_8\) ✓
-- Binary ↔ Hex: group 4 bits. \((10101111)_2 \to 1010|1111 = A|F = (AF)_{16}\) ✓
+- Binary ↔ Octal: group 3 bits. $(110101)_2 \to 110|101 = 6|5 = (65)_8$ ✓
+- Binary ↔ Hex: group 4 bits. $(10101111)_2 \to 1010|1111 = A|F = (AF)_{16}$ ✓
 
 **✅ Check:** Both shortcuts correct (8 = 2³, 16 = 2⁴).
 
@@ -46,15 +46,15 @@ Below is a clean rebuild of your fifth file. I found **several errors** — most
   1 0 0 0 1   (17)
 ```
 
-But \(11 + 6 = 17\), and \(17_{10} = 10001_2\) ✓ — so the **answer is right**, but the **carry row is wrong**. Let's add column by column (right to left):
+But $11 + 6 = 17$, and $17_{10} = 10001_2$ ✓ — so the **answer is right**, but the **carry row is wrong**. Let's add column by column (right to left):
 
-- Col 1: \(1+0 = 1\), carry 0
-- Col 2: \(1+1 = 0\), carry 1
-- Col 3: \(0+1+1(\text{carry}) = 0\), carry 1
-- Col 4: \(1+0+1(\text{carry}) = 0\), carry 1
+- Col 1: $1+0 = 1$, carry 0
+- Col 2: $1+1 = 0$, carry 1
+- Col 3: $0+1+1(\text{carry}) = 0$, carry 1
+- Col 4: $1+0+1(\text{carry}) = 0$, carry 1
 - Col 5: carry 1 → result 1
 
-So the correct carry row (left of MSB) is only **1** in the 5th column, and the written "1 1 1" above columns 2–4 is **not the actual carry pattern** — the carries occur in columns 2, 3, and 4 but the displayed row is misaligned. The sum \(10001_2 = 17_{10}\) is correct. **Fix the carry display** to align carries above the columns where they're generated (carry into col 2, col 3, col 4, col 5).
+So the correct carry row (left of MSB) is only **1** in the 5th column, and the written "1 1 1" above columns 2–4 is **not the actual carry pattern** — the carries occur in columns 2, 3, and 4 but the displayed row is misaligned. The sum $10001_2 = 17_{10}$ is correct. **Fix the carry display** to align carries above the columns where they're generated (carry into col 2, col 3, col 4, col 5).
 
 **Correct presentation:**
 ```
@@ -64,12 +64,12 @@ So the correct carry row (left of MSB) is only **1** in the 5th column, and the 
   ---------
   1 0 0 0 1
 ```
-Actually the cleanest is to show carry bits generated: \(1011 + 0110 = 10001\). The arithmetic is right; only the carry-row layout is sloppy.
+Actually the cleanest is to show carry bits generated: $1011 + 0110 = 10001$. The arithmetic is right; only the carry-row layout is sloppy.
 
 **✅ Arithmetic correct; ⚠️ carry display misaligned.**
 
 ### Binary Subtraction rules — **✅ Correct.**
-- \(0-1 = 1\) with borrow 1 (borrowing gives \(2-1=1\)). ✓
+- $0-1 = 1$ with borrow 1 (borrowing gives $2-1=1$). ✓
 
 ### 1's and 2's Complement
 - 1's comp of 1010 = 0101 ✓
@@ -88,25 +88,25 @@ Actually the cleanest is to show carry bits generated: \(1011 + 0110 = 10001\). 
 
 | Gate | Expression | Rule |
 |---|---|---|
-| AND | \(Y = A\cdot B\) | 1 only if all inputs 1 |
-| OR | \(Y = A+B\) | 1 if any input 1 |
-| NOT | \(Y=\bar A\) | Inverts |
+| AND | $Y = A\cdot B$ | 1 only if all inputs 1 |
+| OR | $Y = A+B$ | 1 if any input 1 |
+| NOT | $Y=\bar A$ | Inverts |
 
 **✅ Check:** Truth tables correct.
 
 ### XOR / XNOR
-\[
+$
 Y_{XOR} = A\oplus B = \bar A B + A\bar B
-\]
-\[
+$
+$
 Y_{XNOR} = \overline{A\oplus B} = AB + \bar A\bar B
-\]
+$
 
 **✅ Check:** Both expressions correct. XOR = 1 when different; XNOR = 1 when equal. ✓
 
 ### Universal Gates
-- NAND: \(Y = \overline{A\cdot B}\) — output 0 only when all inputs 1. Truth: 00→1, 01→1, 10→1, 11→0 ✓
-- NOR: \(Y = \overline{A+B}\) — output 1 only when all inputs 0. Truth: 00→1, 01→0, 10→0, 11→0 ✓
+- NAND: $Y = \overline{A\cdot B}$ — output 0 only when all inputs 1. Truth: 00→1, 01→1, 10→1, 11→0 ✓
+- NOR: $Y = \overline{A+B}$ — output 1 only when all inputs 0. Truth: 00→1, 01→0, 10→0, 11→0 ✓
 
 ### Implementing Basic Gates with Universal Gates
 
@@ -114,39 +114,39 @@ Y_{XNOR} = \overline{A\oplus B} = AB + \bar A\bar B
 
 | Target | Using NAND | Using NOR |
 |---|---|---|
-| NOT | Tie inputs: \(\overline{A\cdot A}=\bar A\) ✓ | Tie inputs: \(\overline{A+A}=\bar A\) ✓ |
-| AND | NAND then invert: \(\overline{\overline{A\cdot B}}=AB\) ✓ | **Should be:** \(\overline{\bar A+\bar B}=AB\) — but the file says "Invert A and B with NORs, then feed into a NOR: \(\overline{\bar A+\bar B}=A\cdot B\)" — **this is actually correct by De Morgan** (\(\overline{\bar A+\bar B}=AB\)). ✅ OK. |
-| OR | Invert A,B with NANDs, feed into NAND: \(\overline{\bar A\cdot\bar B}=A+B\) ✓ | NOR then invert: \(\overline{\overline{A+B}}=A+B\) ✓ |
+| NOT | Tie inputs: $\overline{A\cdot A}=\bar A$ ✓ | Tie inputs: $\overline{A+A}=\bar A$ ✓ |
+| AND | NAND then invert: $\overline{\overline{A\cdot B}}=AB$ ✓ | **Should be:** $\overline{\bar A+\bar B}=AB$ — but the file says "Invert A and B with NORs, then feed into a NOR: $\overline{\bar A+\bar B}=A\cdot B$" — **this is actually correct by De Morgan** ($\overline{\bar A+\bar B}=AB$). ✅ OK. |
+| OR | Invert A,B with NANDs, feed into NAND: $\overline{\bar A\cdot\bar B}=A+B$ ✓ | NOR then invert: $\overline{\overline{A+B}}=A+B$ ✓ |
 
-**Re-check:** The file's NOR-AND construction \(\overline{\bar A+\bar B}=AB\) is correct (De Morgan). The NAND-OR construction \(\overline{\bar A\cdot\bar B}=A+B\) is correct. **So the table is actually fine** — I initially suspected an error but on verification all four constructions are valid. **✅ No correction needed.**
+**Re-check:** The file's NOR-AND construction $\overline{\bar A+\bar B}=AB$ is correct (De Morgan). The NAND-OR construction $\overline{\bar A\cdot\bar B}=A+B$ is correct. **So the table is actually fine** — I initially suspected an error but on verification all four constructions are valid. **✅ No correction needed.**
 
 ### Boolean Laws
 
 Most are correct, but **check the absorption laws carefully:**
 
-- \(A+AB = A\) ✓
-- \(A(A+B) = A\) ✓
-- \(A+\bar A B = A+B\) ✓ (standard absorption)
+- $A+AB = A$ ✓
+- $A(A+B) = A$ ✓
+- $A+\bar A B = A+B$ ✓ (standard absorption)
 
 ⚠️ **The file's De Morgan rendering is garbled:**
-> \(\overline{A\cdot B}=\={A}+\={B}\)
+> $\overline{A\cdot B}=\={A}+\={B}$
 
 This is a **formatting/typo error** — should be:
-\[
+$
 \overline{A\cdot B} = \bar A + \bar B
-\]
-\[
+$
+$
 \overline{A+B} = \bar A\cdot\bar B
-\]
-The "\(=\={A}\)" is a broken rendering of \(\bar A\). **Correct the notation.**
+$
+The "$=\={A}$" is a broken rendering of $\bar A$. **Correct the notation.**
 
 ### Simplification Example — **✅ Verified**
 
-\(Y = AB + A(B+C) + B(B+C)\)
-1. Expand: \(AB + AB + AC + BB + BC\)
-2. Idempotent: \(AB + AC + B + BC\)
-3. Absorption \(B+BC=B\): \(AB + B + AC\)
-4. Absorption \(B+AB=B\): \(B + AC\) ✓
+$Y = AB + A(B+C) + B(B+C)$
+1. Expand: $AB + AB + AC + BB + BC$
+2. Idempotent: $AB + AC + B + BC$
+3. Absorption $B+BC=B$: $AB + B + AC$
+4. Absorption $B+AB=B$: $B + AC$ ✓
 
 **✅ Check:** Correct. (5 gates → 2 gates.)
 
@@ -155,11 +155,11 @@ The "\(=\={A}\)" is a broken rendering of \(\bar A\). **Correct the notation.**
 ## PART C — LEDs, Seven-Segment Displays, ICs
 
 ### LED
-\[
+$
 R = \frac{V_{\text{supply}}-V_F}{I_F}
-\]
-- \(V_F\): ~1.8–2.2 V (R/Y/G), ~3.0–3.4 V (B/W)
-- \(I_F\): 10–20 mA
+$
+- $V_F$: ~1.8–2.2 V (R/Y/G), ~3.0–3.4 V (B/W)
+- $I_F$: 10–20 mA
 
 **✅ Check:** Formula and typical values correct. Electroluminescence in direct-bandgap materials (GaAsP, GaN) correctly described.
 
@@ -213,12 +213,12 @@ R = \frac{V_{\text{supply}}-V_F}{I_F}
 
 ### CRO
 
-\[
+$
 V_{pp} = \text{vertical divisions}\times\text{VOLTS/DIV}
-\]
-\[
+$
+$
 T = \text{horizontal divisions}\times\text{TIME/DIV},\qquad f = 1/T
-\]
+$
 
 **✅ Check:** Both measurement formulas correct. Lissajous/XY mode description correct.
 
@@ -244,10 +244,10 @@ T = \text{horizontal divisions}\times\text{TIME/DIV},\qquad f = 1/T
 ## PART F — Power Generation, Transmission, Distribution
 
 ### Key physics
-\[
+$
 P_{\text{loss}} = I^2R
-\]
-Raising voltage by \(n\) reduces current by \(n\), cutting \(I^2R\) loss by \(n^2\).
+$
+Raising voltage by $n$ reduces current by $n$, cutting $I^2R$ loss by $n^2$.
 
 **✅ Check:** Correct. This is the core rationale for high-voltage transmission.
 
@@ -258,7 +258,7 @@ Raising voltage by \(n\) reduces current by \(n\), cutting \(I^2R\) loss by \(n^
 - Primary distribution: 11 kV (3-phase, 3-wire)
 - Secondary distribution: 415 V (3-phase, 4-wire) / 230 V (1-phase)
 
-**✅ Check:** \(415/\sqrt3 \approx 240\) V ≈ 230 V nominal — consistent. Standard Indian grid values correct.
+**✅ Check:** $415/\sqrt3 \approx 240$ V ≈ 230 V nominal — consistent. Standard Indian grid values correct.
 
 ---
 
@@ -272,7 +272,7 @@ Raising voltage by \(n\) reduces current by \(n\), cutting \(I^2R\) loss by \(n^
 Lockout/tagout, earthing, PPE, moisture avoidance, no bypassing fuses, 30 mA RCCB — **✅ all correct and standard.**
 
 ### Fuse
-- \(I^2Rt\) heating; low-melting alloy; rewirable/cartridge/HRC ✓
+- $I^2Rt$ heating; low-melting alloy; rewirable/cartridge/HRC ✓
 - HRC up to ~80–100 kA breaking capacity ✓
 
 ### MCB
@@ -326,27 +326,27 @@ Lockout/tagout, earthing, PPE, moisture avoidance, no bypassing fuses, 30 mA RCC
 |---|---|
 | Base conversions (all examples) | ✅ |
 | Binary grouping (3-bit octal, 4-bit hex) | ✅ |
-| Binary addition arithmetic (\(1011+0110=10001\)) | ✅ arithmetic; ⚠️ carry-row display misaligned |
+| Binary addition arithmetic ($1011+0110=10001$) | ✅ arithmetic; ⚠️ carry-row display misaligned |
 | 1's/2's complement, subtraction procedure | ✅ |
 | AND/OR/NOT/XOR/XNOR expressions | ✅ |
 | NAND/NOR truth tables | ✅ |
 | Universal-gate constructions (all 4) | ✅ (verified via De Morgan) |
 | Boolean laws & absorption | ✅ |
-| **De Morgan notation** | ⚠️ **garbled in file** — should be \(\overline{AB}=\bar A+\bar B\), \(\overline{A+B}=\bar A\bar B\) |
-| Simplification example → \(B+AC\) | ✅ |
+| **De Morgan notation** | ⚠️ **garbled in file** — should be $\overline{AB}=\bar A+\bar B$, $\overline{A+B}=\bar A\bar B$ |
+| Simplification example → $B+AC$ | ✅ |
 | LED resistor formula | ✅ |
 | Seven-segment truth table (all 10 digits) | ✅ |
 | 7805/7912 pinouts | ✅ |
-| CRO \(V_{pp}\), \(T\), \(f\) formulas | ✅ |
+| CRO $V_{pp}$, $T$, $f$ formulas | ✅ |
 | Sensor/transducer classifications | ✅ |
-| \(P_{\text{loss}}=I^2R\), \(n^2\) reduction | ✅ |
+| $P_{\text{loss}}=I^2R$, $n^2$ reduction | ✅ |
 | Indian grid voltage levels | ✅ |
 | Fuse/MCB/MCCB specs & trip curves | ✅ |
 | Earthing methods, dimensions, R targets | ✅ |
 
 **Net result:** This file has **two issues to fix**:
 1. **Binary addition carry row** is misaligned (arithmetic answer is correct).
-2. **De Morgan notation** is garbled ("\(=\={A}\)" should be \(\bar A\)).
+2. **De Morgan notation** is garbled ("$=\={A}$" should be $\bar A$).
 
 Everything else — including the universal-gate table I initially suspected — checks out. The seven-segment truth table and all protective-device specifications are accurate.
 
