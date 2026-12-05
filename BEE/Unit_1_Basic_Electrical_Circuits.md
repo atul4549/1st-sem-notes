@@ -108,18 +108,18 @@ Sign convention: − to + is a rise (+V); + to − is a drop (−V). Moving with
 - Voltage divides: $V_{\text{tot}} = V_1+V_2+V_3$
 - $R_{\text{eq}} = R_1+R_2+R_3$
 - **VDR (two resistors):**
-\[
+$
 V_1 = V_{\text{tot}}\frac{R_1}{R_1+R_2},\qquad V_2 = V_{\text{tot}}\frac{R_2}{R_1+R_2}
-\]
+$
 
 ### Parallel Circuit
 - Voltage same: $V_{\text{tot}} = V_1 = V_2 = V_3$
 - Current divides: $I_{\text{tot}} = I_1+I_2+I_3$
 - $\frac{1}{R_{\text{eq}}} = \frac{1}{R_1}+\frac{1}{R_2}+\frac{1}{R_3}$; two resistors: $R_{\text{eq}} = \frac{R_1R_2}{R_1+R_2}$
 - **CDR (two resistors):**
-\[
+$
 I_1 = I_{\text{tot}}\frac{R_2}{R_1+R_2},\qquad I_2 = I_{\text{tot}}\frac{R_1}{R_1+R_2}
-\]
+$
 
 **✅ Formula check:** Both divider rules correct. Note CDR uses the *opposite* resistor in the numerator — confirmed.
 
@@ -131,13 +131,13 @@ I_1 = I_{\text{tot}}\frac{R_2}{R_1+R_2},\qquad I_2 = I_{\text{tot}}\frac{R_1}{R_
 | Current | Constant $I_S$, $R_{\text{int}}=\infty$ | $I_S$ in parallel with $R_P$ | ∞ ideal / very high practical |
 
 Practical voltage source terminal voltage:
-\[
+$
 V_L = V_S - I_LR_S
-\]
+$
 Practical current source load current:
-\[
+$
 I_L = I_S - \frac{V_L}{R_P}
-\]
+$
 
 **✅ Formula check:** Both correct. Note both show the *drop* from ideal as load increases.
 
@@ -194,45 +194,45 @@ I_L = I_S - \frac{V_L}{R_P}
 ## 6. VDR, CDR & Star–Delta Transformation
 
 ### Voltage Divider Rule (series)
-\[
+$
 V_x = V_{\text{tot}}\frac{R_x}{R_{\text{eq}}},\qquad R_{\text{eq}} = \sum R_i
-\]
+$
 
 ### Current Divider Rule (parallel)
-\[
+$
 I_x = I_{\text{tot}}\frac{G_x}{G_{\text{eq}}} = I_{\text{tot}}\frac{R_{\text{eq}}}{R_x}
-\]
+$
 Two-branch case:
-\[
+$
 I_1 = I_{\text{tot}}\frac{R_2}{R_1+R_2},\qquad I_2 = I_{\text{tot}}\frac{R_1}{R_1+R_2}
-\]
+$
 
 **✅ Formula check:** Both correct. General CDR $I_x = I_{\text{tot}}\frac{R_{\text{eq}}}{R_x}$ is valid — verified against the two-branch case.
 
 ### Star–Delta (Y–Δ) Transformation
 
 **Δ → Y:**
-\[
+$
 R_1 = \frac{R_{12}R_{31}}{R_{12}+R_{23}+R_{31}},\quad
 R_2 = \frac{R_{12}R_{23}}{R_{12}+R_{23}+R_{31}},\quad
 R_3 = \frac{R_{23}R_{31}}{R_{12}+R_{23}+R_{31}}
-\]
+$
 
 **Y → Δ:**
-\[
+$
 R_{12} = \frac{R_1R_2+R_2R_3+R_3R_1}{R_3} = R_1+R_2+\frac{R_1R_2}{R_3}
-\]
-\[
+$
+$
 R_{23} = \frac{R_1R_2+R_2R_3+R_3R_1}{R_1} = R_2+R_3+\frac{R_2R_3}{R_1}
-\]
-\[
+$
+$
 R_{31} = \frac{R_1R_2+R_2R_3+R_3R_1}{R_2} = R_3+R_1+\frac{R_3R_1}{R_2}
-\]
+$
 
 **Balanced shortcut:**
-\[
+$
 R_Y = \frac{R_\Delta}{3},\qquad R_\Delta = 3R_Y
-\]
+$
 
 **✅ Formula check:** All Δ→Y and Y→Δ expressions are correct — verified that each Y resistor = (product of adjacent Δ resistors)/(sum of all Δ), and each Δ resistor = (sum of pairwise products)/(opposite Y). The balanced shortcut is consistent: substituting $R_\Delta = 3R_Y$ into the Δ→Y formula gives $R_Y = \frac{(3R_Y)(3R_Y)}{9R_Y} = R_Y$. ✓
 
