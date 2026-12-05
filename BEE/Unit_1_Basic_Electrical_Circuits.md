@@ -41,7 +41,7 @@ Passive elements cannot generate or amplify power — they only dissipate or sto
 | DC behavior | Open circuit ($\frac{dv}{dt}=0$) |
 | AC phase | Current leads voltage by 90° |
 
-**✅ Formula check:** All three energy/VI relations are correct. Note the capacitor energy is sometimes written $E = \frac{1}{2}CV^2 = \frac{Q^2}{2C} = \frac{1}{2}QV$ — all equivalent.
+**✅ Formula check:** All three energy VI relations are correct. Note the capacitor energy is sometimes written $E = \frac{1}{2}CV^2 = \frac{Q^2}{2C} = \frac{1}{2}QV$ — all equivalent.
 
 ### Summary Table (verified)
 
