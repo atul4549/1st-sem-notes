@@ -2,7 +2,9 @@
 
 ## 1. Introduction to Software
 
-**Hardware** = physical components (CPU, RAM, motherboard). **Software** = intangible set of coded instructions that directs hardware. Without software, a computer is just inert electronic circuits.
+**Hardware** = physical components (CPU, RAM, motherboard).
+
+ **Software** = intangible set of coded instructions that directs hardware. Without software, a computer is just inert electronic circuits.
 
 Software bridges the gap between human users and machine hardware, translating user actions into low-level binary commands the CPU can execute.
 
