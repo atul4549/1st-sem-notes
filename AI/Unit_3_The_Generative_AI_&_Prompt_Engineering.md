@@ -20,6 +20,7 @@
 ## 2. What Makes a "Foundation Model"?
 
 Traditional AI = **one model per task** (translation model, summarizer model, etc.).
+<br/>
 Foundation Models = **one massive pre-trained base → adapted to hundreds of jobs.**
 
 ### The Three Breakthroughs

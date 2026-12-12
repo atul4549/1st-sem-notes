@@ -90,7 +90,9 @@ Premier academic lab building datasets, benchmarks & open models powering BHASHI
 
 ## 4. AI on India's DPI — Intelligent Rails at Population Scale
 
-> **DPI = standardized foundation** (identities, payment rails, registries). **AI = analytical brain on top.**
+> **DPI = standardized foundation** (identities, payment rails, registries).
+<br/>
+> **AI = analytical brain on top.**
 
 ### 💳 UPI — Real-Time Anomaly Detection
 
